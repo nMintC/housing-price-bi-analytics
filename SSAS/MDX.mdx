@@ -1,0 +1,126 @@
+// Q1: Top 5 Neighborhood has the highest total Sale Price
+ SELECT
+    {[Measures].[Sale Price]} ON COLUMNS,
+    TOPCOUNT(
+        FILTER(
+            NONEMPTY(
+                [Dim Region].[Neighborhood].[Neighborhood].MEMBERS,
+                [Measures].[Sale Price]
+            ),
+            [Dim Region].[Neighborhood].CURRENTMEMBER.NAME <> "(null)"
+        ),
+        5,
+        [Measures].[Sale Price]
+    ) ON ROWS
+FROM [Housing_WH];
+
+// Q2: Top 3 Neighborhood has the highest total Sale Price in each year
+SELECT 
+    {[Measures].[Sale Price]} ON COLUMNS,
+    NON EMPTY GENERATE(
+        [Dim Date].[Yr Sold].[Yr Sold].MEMBERS,
+        [Dim Date].[Yr Sold].CURRENTMEMBER
+        * TOPCOUNT(
+            FILTER(
+                [Dim Region].[Neighborhood].[Neighborhood].MEMBERS,
+                [Dim Region].[Neighborhood].CURRENTMEMBER.NAME <> "(null)"
+            ),
+            3,
+            [Measures].[Sale Price]
+        )
+    ) ON ROWS
+FROM [Housing_WH];
+
+// Q3: Top 3 House Style has the highest total Sale Price
+SELECT
+    {[Measures].[Sale Price]} ON COLUMNS,
+    TOPCOUNT(
+        [Dim House].[House Style].[House Style].MEMBERS,
+        3,
+        [Measures].[Sale Price]
+    ) ON ROWS
+FROM [Housing_WH];
+
+// Q4: Top 2 House Style has the highest total Sale Price in each year
+SELECT
+    {[Measures].[Sale Price]} ON COLUMNS,
+    NON EMPTY GENERATE(
+        [Dim Date].[Yr Sold].[Yr Sold].MEMBERS,
+        [Dim Date].[Yr Sold].CURRENTMEMBER *
+        TOPCOUNT(
+            [Dim House].[House Style].[House Style].MEMBERS,
+            2,
+            [Measures].[Sale Price]
+        )
+    ) ON ROWS
+FROM [Housing_WH];
+
+// Q5: Calculate average Sale Price in each year
+WITH MEMBER [Measures].[Average Sale Price] AS
+    [Measures].[Sale Price] / [Measures].[Fact Count]
+SELECT
+    {[Measures].[Average Sale Price]} ON COLUMNS,
+    FILTER(
+        [Dim Date].[Yr Sold].[Yr Sold].MEMBERS,
+        [Dim Date].[Yr Sold].CURRENTMEMBER <> "(null)"
+    ) ON ROWS
+FROM [Housing_WH];
+
+// Q6: Top 5 Neighborhood has the most number of house sold
+SELECT
+    {[Measures].[Fact Count]} ON COLUMNS,
+    TOPCOUNT(
+        FILTER(
+            [Dim Region].[Neighborhood].[Neighborhood].MEMBERS,
+            [Dim Region].[Neighborhood].CURRENTMEMBER.NAME <> "(null)"
+        ),
+        5,
+        [Measures].[Fact Count]
+    ) ON ROWS
+FROM [Housing_WH];
+
+// Q7: Top 3 Neighborhood has the most number of house sold in each year
+SELECT
+    {[Measures].[Fact Count]} ON COLUMNS,
+    NON EMPTY GENERATE(
+        [Dim Date].[Yr Sold].[Yr Sold].MEMBERS,
+        [Dim Date].[Yr Sold].CURRENTMEMBER *
+        TOPCOUNT(
+            FILTER(
+                [Dim Region].[Neighborhood].[Neighborhood].MEMBERS,
+                [Dim Region].[Neighborhood].CURRENTMEMBER.NAME <> "(null)"
+            ),
+            3,
+            [Measures].[Fact Count]
+        )
+    ) ON ROWS
+FROM [Housing_WH];
+
+// Q8: Total Sale Price by Neighborhood and Sale Type
+SELECT
+    {[Measures].[Sale Price]} ON COLUMNS,
+    CROSSJOIN(
+        [Dim Region].[Neighborhood].[Neighborhood].MEMBERS,
+        [Dim Sale].[Sale Type].[Sale Type].MEMBERS
+    ) ON ROWS
+FROM [Housing_WH];
+
+// Q9: Sale Price by Overall Quality
+SELECT
+    {[Measures].[Sale Price]} ON COLUMNS,
+    {[Dim House].[Overall Qual].[Overall Qual].MEMBERS} ON ROWS
+FROM [Housing_WH];
+
+// Q10: Top 2 Building Type has the highest total Sale Price in each year
+SELECT
+    {[Measures].[Sale Price]} ON COLUMNS,
+    NON EMPTY GENERATE(
+        [Dim Date].[Yr Sold].[Yr Sold].MEMBERS,
+        [Dim Date].[Yr Sold].CURRENTMEMBER *
+        TOPCOUNT(
+            [Dim House].[Bldg Type].[Bldg Type].MEMBERS,
+            2,
+            [Measures].[Sale Price]
+        )
+    ) ON ROWS
+FROM [Housing_WH];

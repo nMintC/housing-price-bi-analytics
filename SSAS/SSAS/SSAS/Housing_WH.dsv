@@ -1,0 +1,229 @@
+﻿<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="4e2f824d-a339-4e6d-a7c1-8a46505932f3" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Data Warehouse Lab2 SSIS</ID>
+  <Name>Housing_WH</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:CurrentLayout</Name>
+      <Value>_ALL_TABLES_</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:SchemaRestriction</Name>
+      <Value></Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:RetrieveRelationships</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:Layouts</Name>
+      <Value>
+        <Layouts xmlns="">
+          <Diagram>
+            <Name>_ALL_TABLES_</Name>
+            <DiagramLayout />
+            <ShowRelationshipNames>False</ShowRelationshipNames>
+            <UseDiagramDefaultLayout>True</UseDiagramDefaultLayout>
+            <DiagramViewPortLeft>0</DiagramViewPortLeft>
+            <DiagramViewPortTop>0</DiagramViewPortTop>
+            <DiagramBoundingLeft>0</DiagramBoundingLeft>
+            <DiagramBoundingTop>0</DiagramBoundingTop>
+            <DiagramZoom>100</DiagramZoom>
+          </Diagram>
+        </Layouts>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <DataSourceID>Housing_WH</DataSourceID>
+  <Schema>
+    <xs:schema id="Data_x0020_Warehouse_x0020_Lab2_x0020_SSIS" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="Data_x0020_Warehouse_x0020_Lab2_x0020_SSIS" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:design-time-name="38378aef-dd5d-4833-aa08-4ceaa624fa26">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dbo_Fact" msprop:design-time-name="be6fa547-5bcb-4dad-83a0-709ae68d8b43" msprop:FriendlyName="Fact" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Fact">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Id" msprop:FriendlyName="Id" msprop:DbColumnName="Id" msprop:design-time-name="d7b21f1b-55c7-4c0e-88fb-8dbd7b3745f0" type="xs:int" />
+                  <xs:element name="HouseKey" msprop:FriendlyName="HouseKey" msprop:DbColumnName="HouseKey" msprop:design-time-name="243bb10f-8ed8-447e-b8d9-a2e8ca45bac4" type="xs:int" minOccurs="0" />
+                  <xs:element name="RegionKey" msprop:FriendlyName="RegionKey" msprop:DbColumnName="RegionKey" msprop:design-time-name="467687ff-8dc2-401a-932c-ccab4223354d" type="xs:int" minOccurs="0" />
+                  <xs:element name="DateKey" msprop:FriendlyName="DateKey" msprop:DbColumnName="DateKey" msprop:design-time-name="42ff7525-ee16-4626-a47a-e215910766c0" type="xs:int" minOccurs="0" />
+                  <xs:element name="SaleKey" msprop:FriendlyName="SaleKey" msprop:DbColumnName="SaleKey" msprop:design-time-name="535df82d-b3b2-457b-8dc0-e9ee834c53e4" type="xs:int" minOccurs="0" />
+                  <xs:element name="SalePrice" msprop:FriendlyName="SalePrice" msprop:DbColumnName="SalePrice" msprop:design-time-name="37b66859-5034-4ebc-a174-4336f73bc70f" type="xs:int" minOccurs="0" />
+                  <xs:element name="GrLivArea" msprop:FriendlyName="GrLivArea" msprop:DbColumnName="GrLivArea" msprop:design-time-name="10ee7581-34a8-4d1e-997b-3bd2dfaecb7a" type="xs:int" minOccurs="0" />
+                  <xs:element name="TotalBsmtSF" msprop:FriendlyName="TotalBsmtSF" msprop:DbColumnName="TotalBsmtSF" msprop:design-time-name="d57e4512-b56f-4bf7-9941-3762217c8922" type="xs:int" minOccurs="0" />
+                  <xs:element name="GarageArea" msprop:FriendlyName="GarageArea" msprop:DbColumnName="GarageArea" msprop:design-time-name="12e9fb0f-4959-4402-ba29-64306e9445be" type="xs:int" minOccurs="0" />
+                  <xs:element name="GarageCars" msprop:FriendlyName="GarageCars" msprop:DbColumnName="GarageCars" msprop:design-time-name="780efb01-b97f-443b-acf3-c03197e990cf" type="xs:int" minOccurs="0" />
+                  <xs:element name="BedroomAbvGr" msprop:FriendlyName="BedroomAbvGr" msprop:DbColumnName="BedroomAbvGr" msprop:design-time-name="54a1eec8-a0f9-4002-a706-4e024c43e3e6" type="xs:int" minOccurs="0" />
+                  <xs:element name="FullBath" msprop:FriendlyName="FullBath" msprop:DbColumnName="FullBath" msprop:design-time-name="90e9ebd7-4ef0-4114-8a79-68be8861a695" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Sale" msprop:design-time-name="eed2d064-6829-4078-a7c8-bf375266778a" msprop:FriendlyName="Dim_Sale" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Sale">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="SaleKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="SaleKey" msprop:DbColumnName="SaleKey" msprop:design-time-name="569b8471-c85c-4f1a-960c-17eafad33758" type="xs:int" />
+                  <xs:element name="SaleCondition" msprop:FriendlyName="SaleCondition" msprop:DbColumnName="SaleCondition" msprop:design-time-name="6103189e-9f65-451a-a138-f71cb7c3e982" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="SaleType" msprop:FriendlyName="SaleType" msprop:DbColumnName="SaleType" msprop:design-time-name="95baaef4-d861-4c97-8b53-afe22fedb544" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_House" msprop:design-time-name="1422cfbe-538c-4538-9f61-cd20ba3fa27d" msprop:FriendlyName="Dim_House" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_House">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="HouseKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="HouseKey" msprop:DbColumnName="HouseKey" msprop:design-time-name="cb5ed288-b73d-4cb9-8e2c-28380d6b3d61" type="xs:int" />
+                  <xs:element name="BldgType" msprop:FriendlyName="BldgType" msprop:DbColumnName="BldgType" msprop:design-time-name="5dd7c3a4-91c5-4b55-bed4-d8d3185af127" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="HouseStyle" msprop:FriendlyName="HouseStyle" msprop:DbColumnName="HouseStyle" msprop:design-time-name="b9f5b8eb-71b2-4e2c-9b0e-2aa032c5d04f" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="LotArea" msprop:FriendlyName="LotArea" msprop:DbColumnName="LotArea" msprop:design-time-name="dc423502-a880-4623-a43c-a29e98621906" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="OverallCond" msprop:FriendlyName="OverallCond" msprop:DbColumnName="OverallCond" msprop:design-time-name="4d7cceac-4675-428d-ab60-747313bc715d" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="OverallQual" msprop:FriendlyName="OverallQual" msprop:DbColumnName="OverallQual" msprop:design-time-name="c85165d7-55dd-4431-bfe6-dbccceb97fee" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="YearBuilt" msprop:FriendlyName="YearBuilt" msprop:DbColumnName="YearBuilt" msprop:design-time-name="a9fc95e3-4781-4e70-a672-1f3c290a689f" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="YearRemodAdd" msprop:FriendlyName="YearRemodAdd" msprop:DbColumnName="YearRemodAdd" msprop:design-time-name="1d091feb-6bc3-479c-ad60-086244b644a7" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Date" msprop:design-time-name="c72d7d63-9845-4c43-b1bb-13e85f150450" msprop:FriendlyName="Dim_Date" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Date">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="DateKey" msprop:FriendlyName="DateKey" msprop:DbColumnName="DateKey" msprop:design-time-name="c4c9dea5-c1e2-4701-9202-3c8dd19b86e3" type="xs:int" />
+                  <xs:element name="MoSold" msprop:FriendlyName="MoSold" msprop:DbColumnName="MoSold" msprop:design-time-name="2d8f64d3-5847-4f62-b298-3e4988a2d3ed" type="xs:int" minOccurs="0" />
+                  <xs:element name="YrSold" msprop:FriendlyName="YrSold" msprop:DbColumnName="YrSold" msprop:design-time-name="eb25fbc9-9b86-415b-9acb-c7a3eee9640d" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Region" msprop:design-time-name="31c6f8d1-89be-4a41-be80-1a35250093eb" msprop:FriendlyName="Dim_Region" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Region">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="RegionKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="RegionKey" msprop:DbColumnName="RegionKey" msprop:design-time-name="ab65921c-7518-48c2-b056-df584da71b13" type="xs:int" />
+                  <xs:element name="LandContour" msprop:FriendlyName="LandContour" msprop:DbColumnName="LandContour" msprop:design-time-name="40c75af4-171c-49b3-8572-74536bbca7bc" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="LotConfig" msprop:FriendlyName="LotConfig" msprop:DbColumnName="LotConfig" msprop:design-time-name="989b7773-26cc-4f67-8fb9-b4deacc0dfdb" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MSZoning" msprop:FriendlyName="MSZoning" msprop:DbColumnName="MSZoning" msprop:design-time-name="093714fc-70c9-4f49-944f-fd8cfe12a077" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Neighborhood" msprop:FriendlyName="Neighborhood" msprop:DbColumnName="Neighborhood" msprop:design-time-name="fd459e5b-cdc5-4bb1-bf21-8ac6f6b1259e" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fact" />
+          <xs:field xpath="Id" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Sale_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Sale" />
+          <xs:field xpath="SaleKey" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_House_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_House" />
+          <xs:field xpath="HouseKey" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Date_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Date" />
+          <xs:field xpath="DateKey" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Region_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Region" />
+          <xs:field xpath="RegionKey" />
+        </xs:unique>
+        <xs:keyref name="FK_Fact_Sale" refer="dbo_Dim_Sale_Constraint1">
+          <xs:selector xpath=".//dbo_Fact" />
+          <xs:field xpath="SaleKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_Fact_Region" refer="dbo_Dim_Region_Constraint1">
+          <xs:selector xpath=".//dbo_Fact" />
+          <xs:field xpath="RegionKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_Fact_House" refer="dbo_Dim_House_Constraint1">
+          <xs:selector xpath=".//dbo_Fact" />
+          <xs:field xpath="HouseKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_Fact_Date" refer="dbo_Dim_Date_Constraint1">
+          <xs:selector xpath=".//dbo_Fact" />
+          <xs:field xpath="DateKey" />
+        </xs:keyref>
+      </xs:element>
+    </xs:schema>
+    <Data_x0020_Warehouse_x0020_Lab2_x0020_SSIS xmlns="" />
+  </Schema>
+</DataSourceView>
