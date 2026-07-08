@@ -52,8 +52,6 @@ housing-price-bi-analytics/
 ├── src/
 │   └── housing_price_analysis.py
 │
-├── output/
-│
 ├── report/
 │   └── Final_Report.pdf
 │
